@@ -35,7 +35,8 @@ WRAPPER
 chmod +x "${WRAPPER_DIR}/tmux"
 
 export PATH="${WRAPPER_DIR}:${PATH}"
-
+unbind-key -n MouseDown3Pane
+set -g mouse off
 shopt -s expand_aliases
 # shellcheck source=/dev/null
 source "${TMUXES_DIR}/alias.sh"
@@ -51,26 +52,26 @@ tmux_keylime_webtool
 echo "  [2] KEYLIME"
 tmux_keylime
 
-echo "  [3] KEYLIME_MCP"
-tmux_keylime_mcp
-
-echo "  [4] NBDE_TANG_SERVER"
+echo "  [3] NBDE_TANG_SERVER"
 tmux_nbde
 
-echo "  [5] CLEVIS"
+echo "  [4] CLEVIS"
 tmux_clevis
 
-echo "  [6] CLEVIS_TPM2"
+echo "  [5] TANG"
+tmux_tang
+
+echo "  [6] JOSE"
+tmux_jose
+
+echo "  [7] CLEVIS_TPM2"
 tmux_clevis_tpm2
 
-echo "  [7] URJC"
-tmux_urjc
+echo "  [8] CLEVIS_PIN_TRUSTEE"
+tmux_clevis_trustee
 
-echo "  [8] INVEST"
-tmux_invest
-
-echo "  [9] PARFUMDB"
-tmux_parfumdb
+echo "  [9] MISC"
+tmux_misc
 
 echo "All sessions created. Attaching to GENERIC..."
 "${REAL_TMUX}" attach -t GENERIC
